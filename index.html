@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111e">
+  <meta name="description" content="Kinetic Hypsometer — a momentum-crank arcade challenge in a wind-powered observatory.">
+  <title>KINETIC HYPSONOMETER — Windward Observatory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Kinetic Hypsometer home"><span class="brand-mark">K</span><span>WINDWARD <b>OBSERVATORY</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span> FIELD INSTRUMENT <span class="build">G-1603 / 02</span></div>
+    </header>
+    <section class="intro">
+      <div class="eyebrow">ARCADE EXPEDITION <span>—</span> 02 STAGES</div>
+      <h1>KINETIC <em>HYPSOMETER</em></h1>
+      <p>Wind turns the crank. Momentum lifts the measure. The water never waits.</p>
+    </section>
+    <section class="game-frame" aria-label="Kinetic Hypsometer game">
+      <div class="hud">
+        <div class="hud-cell"><small>STAGE</small><strong id="stageLabel">01 <span>/ 02</span></strong></div>
+        <div class="hud-cell"><small>ELEVATION</small><strong id="heightLabel">0 <span> / 3 STEPS</span></strong></div>
+        <div class="hud-cell"><small>WATER LEVEL</small><strong id="waterLabel">LOW</strong></div>
+        <div class="hud-cell"><small>TIME</small><strong id="timeLabel">90.0</strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="560" aria-label="Game field. Use A and D or arrow keys to crank."></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="overlay-kicker">FIELD MANUAL / 01</div>
+            <h2>Wake the<br><em>instrument.</em></h2>
+            <p>Build momentum on the crank, then hold the needle inside the gold calibration band to lock each elevation step.</p>
+            <div class="manual-controls"><span><kbd>A</kbd><kbd>D</kbd> CRANK</span><span><kbd>SPACE</kbd> BRAKE</span></div>
+            <button id="startBtn" class="primary-btn">BEGIN EXPEDITION <span>↗</span></button>
+          </div>
+        </div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </div>
+      <div class="controlbar">
+        <div class="control-hint"><span class="keycap">A</span><span class="keycap">D</span> <span>BUILD MOMENTUM</span><i></i><span class="keycap">SPACE</span> <span>BRAKE</span></div>
+        <div class="touch-controls"><button id="leftBtn" aria-label="Crank left">↶</button><button id="brakeBtn" aria-label="Brake">BRAKE</button><button id="rightBtn" aria-label="Crank right">↷</button></div>
+        <div class="status" id="statusText">AWAITING OPERATOR</div>
+      </div>
+    </section>
+    <section class="lower-grid">
+      <article class="info-card"><div class="card-index">01 / MECHANISM</div><h3>Momentum crank</h3><p>Alternate crank directions to build flywheel speed. Keep the needle in the calibration band to secure a reading.</p></article>
+      <article class="info-card"><div class="card-index">02 / CONDITIONS</div><h3>Rising water</h3><p>Every ten seconds the water rises and submerges a lower control lever. Watch the tide indicator.</p></article>
+      <article class="info-card"><div class="card-index">03 / HAZARD</div><h3>Stalling gusts</h3><p>Wind gusts disturb the needle. Anticipate the warning and keep your momentum alive.</p></article>
+    </section>
+    <footer><span>WINDWARD OBSERVATORY © 2026</span><span>AN EXPERIMENT IN MOMENTUM & MEASUREMENT</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
